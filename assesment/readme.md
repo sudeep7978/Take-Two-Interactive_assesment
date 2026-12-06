@@ -119,7 +119,7 @@ Screenshots from running `assesment.py` in Databricks.
 
 ### 3. Average trip distance and fare by hour
 
-[![Average distance and fare by hour](assesment/Result%203.jpeg)](assesment/Result%203.jpeg)
+[![Average distance and fare by hour](assesment/Result%203.jpeg)]
 
 ### 4. Data quality check output
 
