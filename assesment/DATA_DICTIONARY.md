@@ -20,7 +20,7 @@ Cleaned NYC yellow and green taxi trips, enriched with pickup and dropoff zone n
 | `payment_type` | bigint | How the passenger paid (1 = Credit card, 2 = Cash, 3 = No charge, 4 = Dispute, 5 = Unknown, 6 = Voided) |
 | `fare_amount` | double | Time-and-distance fare from the meter, in USD |
 | `extra` | double | Rush-hour and overnight charges ($0.50 / $1), in USD |
-| `mta_tax` | double | $0.50 MTA tax, in USD |
+| `mta_tax` | double | in USD |
 | `tip_amount` | double | Tip, in USD |
 | `tolls_amount` | double | Total tolls paid, in USD |
 | `improvement_surcharge` | double | $0.30 surcharge at the flag drop on hailed trips, in USD |
