@@ -105,7 +105,28 @@ ValueError: 2 data quality check(s) failed
 - The Delta table is written with `mode("overwrite")`, so each run replaces the table instead of appending. Rerunning the pipeline doesn't create duplicate rows.
 - `CREATE VOLUME IF NOT EXISTS` and `createOrReplaceTempView` are also safe to run again.
 
+## Results
+
+Screenshots from running `assesment.py` in Databricks.
+
+### 1. Trips and revenue per month
+
+![Trips and revenue per month](assesment/Result 1.jpeg)
+
+### 2. Top 10 busiest pickup zones
+
+![Top 10 pickup zones](assesment/Result 2.jpeg)
+
+### 3. Average trip distance and fare by hour
+
+![Average distance and fare by hour](assesment/Result 3.jpeg)
+
+### 4. Data quality check output
+
+![Data quality check output](assesment/Result 4.jpeg)
+
 ## Data dictionary
 
 See [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+
 
