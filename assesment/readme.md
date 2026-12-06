@@ -111,7 +111,7 @@ Screenshots from running `assesment.py` in Databricks.
 
 ### 1. Trips and revenue per month
 
-![Trips and revenue per month](assesment/Result 1.jpeg)
+![assesment/Result 1.jpeg](assesment/Result 1.jpeg)
 
 ### 2. Top 10 busiest pickup zones
 
