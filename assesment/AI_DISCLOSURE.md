@@ -14,7 +14,8 @@ AI assistance was used in these areas:
 - **Documentation:** AI helped me structure and draft `README.md` and `DATA_DICTIONARY.md`. I checked the descriptions against my implementation and adjusted them where needed.
 - **Code readability:** AI helped with function-level comments, docstrings, and organizing the code into a more readable structure.
 - **Logging:** AI helped draft logging statements and improve how validation failures and record counts are reported.
-- **Technical guidance:** AI suggested ways to improve data quality handling. For example, it suggested collecting validation errors in a list and reporting them together, instead of raising a separate exception for each failed condition.
+- **Technical guidance:** AI suggested ways to improve data quality handling. For example, it suggested collecting validation errors in a list and reporting them together, instead of raising a separate exception for each failed condition.Initially what i was doing is rasing the error after each vaiolations instead now iam appending all the error in a error []
+- and rasing it at the end
 
 ## Contribution Estimate
 
