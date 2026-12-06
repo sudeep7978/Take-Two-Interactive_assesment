@@ -1,5 +1,5 @@
 import logging
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
 logger = logging.getLogger(__name__)
@@ -14,12 +14,12 @@ NOT_NULL_COLUMNS = PRIMARY_KEY + ["fare_amount", "total_amount"]
 
 # Step 1: Create Volume
 
-def create_volume(spark: SparkSession) -> None:
+def create_volume() -> None:
     spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.{SCHEMA}.my_volume")
     logger.info("Volume ensured.")
 
 # Step 2: Load raw data
-def load_raw_data(spark: SparkSession) -> dict:
+def load_raw_data() -> dict:
     """Read the four parquet files and the zone lookup CSV. Returns a dict of DataFrames."""
     green_2024_12 = spark.read.parquet(f"{VOLUME_PATH}/green_tripdata_2024-12.parquet")
     green_2025_01 = spark.read.parquet(f"{VOLUME_PATH}/green_tripdata_2025-01.parquet")
@@ -57,7 +57,7 @@ def register_temp_views(raw: dict) -> None:
 # ---------------------------------------------------------------------------
 # Step 4: Union all taxi trips
 # ---------------------------------------------------------------------------
-def union_taxi_trips(spark: SparkSession) -> DataFrame:
+def union_taxi_trips() -> DataFrame:
     """Union yellow and green taxi data into a single DataFrame."""
     unioned_df = spark.sql("""
     SELECT
@@ -112,7 +112,7 @@ def union_taxi_trips(spark: SparkSession) -> DataFrame:
 
 # Step 5: Enrich with zone lookup
 
-def enrich_with_zones(spark: SparkSession) -> DataFrame:
+def enrich_with_zones() -> DataFrame:
     """Join unioned trips with the zone lookup to add borough/zone names."""
     enriched_df = spark.sql("""
     SELECT
@@ -131,7 +131,7 @@ def enrich_with_zones(spark: SparkSession) -> DataFrame:
 
 # Step 6: Save as Delta table
 
-def save_as_delta(spark: SparkSession) -> None:
+def save_as_delta() -> None:
     """Persist the enriched taxi trips as a Delta table."""
     enriched_df = spark.table("enriched_taxi_trips")
     enriched_df.write.format("delta").mode("overwrite").saveAsTable(TARGET_TABLE)
@@ -139,7 +139,7 @@ def save_as_delta(spark: SparkSession) -> None:
 
 # Step 7: Analytics queries
 
-def revenue_per_month(spark: SparkSession) -> DataFrame:
+def revenue_per_month() -> DataFrame:
     """Total trips and revenue per month, split by taxi type."""
     return spark.sql("""
     SELECT
@@ -153,7 +153,7 @@ def revenue_per_month(spark: SparkSession) -> DataFrame:
     """)
 
 
-def top_pickup_zones(spark: SparkSession) -> DataFrame:
+def top_pickup_zones() -> DataFrame:
     """Top 10 busiest pickup zones by trip count."""
     return spark.sql("""
     SELECT
@@ -166,7 +166,7 @@ def top_pickup_zones(spark: SparkSession) -> DataFrame:
     """)
 
 
-def avg_distance_fare_by_hour(spark: SparkSession) -> DataFrame:
+def avg_distance_fare_by_hour() -> DataFrame:
     """Average trip distance and fare by hour of day."""
     return spark.sql("""
     SELECT
@@ -210,46 +210,56 @@ def validate_data_quality(df: DataFrame) -> None:
         raise ValueError(f"{len(errors)} data quality check(s) failed")
 
     logger.info("All data quality checks passed")
-    print("All data quality checks passed ✓")
+    print("All data quality checks passed ")
+# 9.  Quarantine the data that fails the data quality check
+from pyspark.sql import functions as F
+def quarantine_data():
+    df=spark.table("development.planning_common_data_dev_base.enriched_taxi_trips")
+    df_temp=df.withColumn("dq_flg",F.when((F.col("fare_amount").cast("int")<0)  | (F.col("VendorID").isNull()) | (F.col("VendorID").isNull()) |
+    (F.col("dropoff_datetime") < F.col("pickup_datetime")),1).otherwise(0))
+    df_final=df_temp.filter(F.col("dq_flg") !=1)
+    display(df_final)
+    return df_final
+
 
 # Pipeline orchestrator
 def run_pipeline() -> None:
 
     # 1. Ensure volume exists
-    create_volume(spark)
+    create_volume()
 
     # 2. Load raw data
-    raw = load_raw_data(spark)
+    raw = load_raw_data()
 
     # 3. Register temp views
     register_temp_views(raw)
 
     # 4. Union taxi trips
-    union_taxi_trips(spark)
+    union_taxi_trips()
 
     # 5. Enrich with zone lookup
-    enrich_with_zones(spark)
+    enrich_with_zones()
 
     # 6. Save as Delta
-    save_as_delta(spark)
+    save_as_delta()
 
     # 7. Analytics as per assingment
     print(" Revenue per Month")
-    display(revenue_per_month(spark))
+    display(revenue_per_month())
 
     print("Top 10 Pickup Zones")
-    display(top_pickup_zones(spark))
+    display(top_pickup_zones())
 
     print("Avg Distance & Fare by Hour")
-    display(avg_distance_fare_by_hour(spark))
+    display(avg_distance_fare_by_hour())
 
-    # 8. Data quality validation
+    # 8.Quarantine the data that fails the data quality check retuning the corrected data
+    df=quarantine_data()
+    # 9. Data quality validation
     df = spark.table(TARGET_TABLE)
     validate_data_quality(df)
-
     print("Pipeline completed successfully")
 
 
 
 run_pipeline()
-
