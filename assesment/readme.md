@@ -111,19 +111,19 @@ Screenshots from running `assesment.py` in Databricks.
 
 ### 1. Trips and revenue per month
 
-![assesment/Result 1.jpeg](assesment/Result 1.jpeg)
+[![Trips and revenue per month](assesment/Result%201.jpeg)](assesment/Result%201.jpeg)
 
 ### 2. Top 10 busiest pickup zones
 
-![Top 10 pickup zones](assesment/Result 2.jpeg)
+[![Top 10 pickup zones](assesment/Result%202.jpeg)](assesment/Result%202.jpeg)
 
 ### 3. Average trip distance and fare by hour
 
-![Average distance and fare by hour](assesment/Result 3.jpeg)
+[![Average distance and fare by hour](assesment/Result%203.jpeg)](assesment/Result%203.jpeg)
 
 ### 4. Data quality check output
 
-![Data quality check output](assesment/Result 4.jpeg)
+[![Data quality check output](assesment/Result%204.jpeg)](assesment/Result%204.jpeg)
 
 ## Data dictionary
 
