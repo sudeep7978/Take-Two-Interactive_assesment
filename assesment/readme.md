@@ -18,6 +18,7 @@ The pipeline combines both taxi datasets, enriches them with pickup and dropoff 
    - `taxi_zone_lookup.csv`
 2. Open `assesment.py` as a notebook in Databricks and attach it to a cluster.
 3. Run all cells. The last line, `run_pipeline()`, runs the full pipeline.
+4. Assumptions that Sparksession is already defined in databricks so didnt setup or defined any sparksession
 
 **Configurable paths:** set these at the top of `assesment.py`.
 
